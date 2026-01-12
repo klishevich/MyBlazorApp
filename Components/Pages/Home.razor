@@ -1,7 +1,29 @@
 ﻿@page "/"
+@rendermode InteractiveServer
+@inject IJSRuntime JS
 
-<PageTitle>Home</PageTitle>
+<PageTitle>SciChart.js with Blazor</PageTitle>
 
-<h1>Hello, world!</h1>
+<h1>SciChart.js with Blazor</h1>
 
-Welcome to your new app.
+<div id="myChart" width="400" height="200"></div>
+
+@code {
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            await JS.InvokeVoidAsync(
+                "renderChart",
+                "myChart",
+                new[] { "Jan", "Feb", "Mar", "Apr" },
+                new[] { 10, 20, 15, 30 }
+            );
+        }
+    }
+    
+    protected override void OnInitialized()
+    {
+        Console.WriteLine("Initialized");
+    }
+}
