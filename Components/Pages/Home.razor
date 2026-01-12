@@ -6,7 +6,7 @@
 
 <h1>SciChart.js with Blazor</h1>
 
-<div id="myChart" width="400" height="200"></div>
+<div id="myChart" style="width: 900px; height:600px"></div>
 
 @code {
     protected override async Task OnAfterRenderAsync(bool firstRender)
@@ -16,8 +16,8 @@
             await JS.InvokeVoidAsync(
                 "renderChart",
                 "myChart",
-                new[] { "Jan", "Feb", "Mar", "Apr" },
-                new[] { 10, 20, 15, 30 }
+                new[] { 0, 1, 2, 3, 4 },
+                new[] { 2, 1, 4, 3, 2 }
             );
         }
     }
